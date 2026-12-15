@@ -1,0 +1,15 @@
+# 配置模板：复制为 application-local.yml 并填写真实值（该文件已被 .gitignore 忽略）
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/blockchain?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: blockchain
+    password: change-me
+
+storage:
+  # local：本地磁盘；cos：腾讯云对象存储
+  type: local
+  cos:
+    secret-id: ""
+    secret-key: ""
+    bucket: ""
+    region: ap-chengdu

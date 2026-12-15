@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: work-evidence-backend
+  config:
+    # 本地私有配置（数据库、COS 密钥等），已被 .gitignore 忽略，按需自行创建
+    import: optional:classpath:application-local.yml
+  datasource:
+    # 通过环境变量注入，或在 application-local.yml 中覆盖
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:blockchain}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USERNAME:blockchain}
+    password: ${MYSQL_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 30MB
+
+chain:
+  rpc-url: ${CHAIN_RPC_URL:http://127.0.0.1:8545}
+  # Hardhat 默认第一个账户，链上交易使用该账户（节点账户已解锁）
+  from-address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  # 留空时自动读取 chain/deployed.json
+  contract-address: ""
+  gas-limit: 300000
+  deployed-file: ../chain/deployed.json
+
+storage:
+  # local：本地磁盘；cos：腾讯云对象存储
+  type: ${STORAGE_TYPE:local}
+  upload-dir: ./data/images
+  cos:
+    secret-id: ${COS_SECRET_ID:}
+    secret-key: ${COS_SECRET_KEY:}
+    bucket: ${COS_BUCKET:}
+    region: ${COS_REGION:ap-chengdu}
+    # 可选：自定义加速域名或 CDN 域名，例如 https://img.example.com
+    domain: ${COS_DOMAIN:}
+    key-prefix: ${COS_KEY_PREFIX:works/}
